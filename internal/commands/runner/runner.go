@@ -10,6 +10,7 @@ import (
 	managersCmd "gitlab.com/gitlab-org/cli/internal/commands/runner/managers"
 	unassignCmd "gitlab.com/gitlab-org/cli/internal/commands/runner/unassign"
 	updateCmd "gitlab.com/gitlab-org/cli/internal/commands/runner/update"
+	verifyCmd "gitlab.com/gitlab-org/cli/internal/commands/runner/verify"
 )
 
 func NewCmdRunner(f cmdutils.Factory) *cobra.Command {
@@ -23,6 +24,7 @@ func NewCmdRunner(f cmdutils.Factory) *cobra.Command {
 	runnerCmd.AddCommand(listCmd.NewCmd(f))
 	runnerCmd.AddCommand(managersCmd.NewCmd(f))
 	runnerCmd.AddCommand(updateCmd.NewCmd(f))
+	runnerCmd.AddCommand(verifyCmd.NewCmd(f))
 	runnerCmd.AddCommand(deleteCmd.NewCmd(f))
 	runnerCmd.AddCommand(unassignCmd.NewCmd(f))
 
