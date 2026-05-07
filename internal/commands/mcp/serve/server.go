@@ -372,29 +372,25 @@ func (s *mcpServer) createCommandHandler(cmdPath []string, cmd *cobra.Command) m
 		// Process output with rune-based limiting
 		processedOutput := s.processOutput(output, config)
 
-		// Try to parse as JSON and return structured content for better LLM parsing
-		var structuredData any
-		if err := json.Unmarshal([]byte(processedOutput), &structuredData); err == nil {
-			// Successfully parsed JSON - return both content and structured content
-			// This follows MCP spec: "For backwards compatibility, a tool that returns
-			// structured content SHOULD also return the serialized JSON in a TextContent block"
-			return &mcp.CallToolResult{
-				Content: []mcp.Content{
-					&mcp.TextContent{
-						Text: processedOutput,
-					},
-				},
-				StructuredContent: structuredData,
-			}, nil
+		// Include actual tool output in structured content for MCP clients that
+		// prioritize structuredContent over plain content blocks.
+		structuredContent := map[string]any{
+			"content": processedOutput,
 		}
 
-		// Not JSON or parse failed - return as plain text
+		// If the output is valid JSON, include the parsed value as data.
+		var structuredData any
+		if err := json.Unmarshal([]byte(processedOutput), &structuredData); err == nil {
+			structuredContent["data"] = structuredData
+		}
+
 		return &mcp.CallToolResult{
 			Content: []mcp.Content{
 				&mcp.TextContent{
 					Text: processedOutput,
 				},
 			},
+			StructuredContent: structuredContent,
 		}, nil
 	}
 }
