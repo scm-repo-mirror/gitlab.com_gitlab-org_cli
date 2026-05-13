@@ -143,7 +143,22 @@ func (o *options) resolveSkills() ([]skill.Skill, error) {
 		}
 		return []skill.Skill{s}, nil
 	}
-	return registry.All()
+
+	// `glab skills install` (no name) installs bundled skills only. Remote
+	// skills are opt-in by name — `registry.All()` returns them with Files
+	// == nil so they cannot be installed unless explicitly requested. Run
+	// `glab skills list` to see remote skills available for installation.
+	all, err := registry.All()
+	if err != nil {
+		return nil, err
+	}
+	bundled := make([]skill.Skill, 0, len(all))
+	for _, s := range all {
+		if s.Source == skill.SourceBundled {
+			bundled = append(bundled, s)
+		}
+	}
+	return bundled, nil
 }
 
 func (o *options) installOne(s skill.Skill) error {
