@@ -280,9 +280,14 @@ func createShaBranch(f cmdutils.Factory, sha string, title string) (string, erro
 	}
 
 	if prefix == "" {
+		// Linux/macOS
 		prefix = os.Getenv("USER")
 		if prefix == "" {
-			prefix = "glab-stack"
+			// Windows
+			prefix = os.Getenv("USERNAME")
+			if prefix == "" {
+				prefix = "glab-stack"
+			}
 		}
 	}
 
