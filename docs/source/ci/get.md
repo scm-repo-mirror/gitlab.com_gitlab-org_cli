@@ -32,16 +32,20 @@ stats
 ```console
 glab ci get
 glab ci -R some/project -p 12345
+glab ci get --mr=42 --failed-jobs-only
 ```
 
 ## Options
 
 ```plaintext
-  -b, --branch string      Check pipeline status for a branch. (default current branch)
-  -F, --output string      Format output. Options: text, json. (default "text")
-  -p, --pipeline-id int    Provide pipeline ID.
-  -d, --with-job-details   Show extended job information.
-      --with-variables     Show variables in pipeline. Requires the Maintainer role.
+  -b, --branch string           Check pipeline status for a branch. (default current branch)
+      --exclude-allow-failure   Exclude jobs with allow_failure=true when filtering with --failed-jobs-only.
+      --failed-jobs-only        Show only failed jobs, including in JSON output. Implies --with-job-details for text output.
+      --mr int                  Show the pipeline for the given merge request IID.
+  -F, --output string           Format output. Options: text, json. (default "text")
+  -p, --pipeline-id int         Provide pipeline ID.
+  -d, --with-job-details        Show extended job information.
+      --with-variables          Show variables in pipeline. Requires the Maintainer role.
 ```
 
 ## Options inherited from parent commands
